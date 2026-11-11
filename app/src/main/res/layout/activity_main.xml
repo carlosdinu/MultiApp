@@ -1,45 +1,172 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#D3C9C9"
+    android:background="@drawable/fondo_menu"
     tools:context=".MainActivity">
 
-    <Button
-        android:id="@+id/bIrPersonaje"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
-        android:backgroundTint="#FF8A80"
-        android:text="Ir a personaje"
-        app:cornerRadius="8dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="1.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.499"
-        app:strokeColor="#23763C36"
-        app:strokeWidth="2dp" />
+    <View
+        android:id="@+id/circulo1"
+        android:layout_width="280dp"
+        android:layout_height="280dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="-90dp"
+        android:layout_marginEnd="-110dp"
+        android:background="@drawable/circulo_deco" />
 
-    <Button
-        android:id="@+id/bLista"
-        android:layout_width="379dp"
-        android:layout_height="47dp"
-        android:backgroundTint="#FF8A80"
-        android:text="Ir a lista"
-        app:cornerRadius="8dp"
-        app:layout_constraintBottom_toTopOf="@+id/bIrPersonaje"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.969"
-        app:strokeColor="#23763C36"
-        app:strokeWidth="2dp" />
+    <View
+        android:id="@+id/circulo2"
+        android:layout_width="220dp"
+        android:layout_height="220dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="-90dp"
+        android:layout_marginBottom="-70dp"
+        android:background="@drawable/circulo_deco" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="24dp"
+            android:text="Bienvenido a"
+            android:textColor="@color/azul_200"
+            android:textSize="16sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="MultiApp"
+            android:textColor="@color/white"
+            android:textSize="40sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="4dp"
+            android:text="Elige una función para empezar"
+            android:textColor="@color/azul_100"
+            android:textSize="15sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardCalculadora"
+                style="@style/TarjetaMenu">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <ImageView
+                        style="@style/IconoMenu"
+                        android:contentDescription="Calculadora"
+                        android:src="@drawable/ic_calculadora" />
+
+                    <TextView style="@style/TituloTarjeta" android:text="Calculadora" />
+                    <TextView style="@style/SubtituloTarjeta" android:text="Suma, resta, × y ÷" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardConversor"
+                style="@style/TarjetaMenu">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <ImageView
+                        style="@style/IconoMenu"
+                        android:contentDescription="Conversor"
+                        android:src="@drawable/ic_conversor" />
+
+                    <TextView style="@style/TituloTarjeta" android:text="Conversor" />
+                    <TextView style="@style/SubtituloTarjeta" android:text="Euros, dólares y más" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardJuego"
+                style="@style/TarjetaMenu">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <ImageView
+                        style="@style/IconoMenu"
+                        android:contentDescription="Juego"
+                        android:src="@drawable/ic_juego" />
+
+                    <TextView style="@style/TituloTarjeta" android:text="Juego" />
+                    <TextView style="@style/SubtituloTarjeta" android:text="¡Pon a prueba tu suerte!" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardLista"
+                style="@style/TarjetaMenu">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <ImageView
+                        style="@style/IconoMenu"
+                        android:contentDescription="Lista"
+                        android:src="@drawable/ic_list" />
+
+                    <TextView style="@style/TituloTarjeta" android:text="Lista" />
+                    <TextView style="@style/SubtituloTarjeta" android:text="Añade, edita y borra" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="DAM · Multimedia"
+            android:textColor="@color/azul_300"
+            android:textSize="12sp" />
+    </LinearLayout>
+</FrameLayout>
