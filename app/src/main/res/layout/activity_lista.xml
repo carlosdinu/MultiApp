@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/lista"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#D6DEE0" />
+
+    <Button
+        android:id="@+id/annadirBtn"
+        android:layout_width="190dp"
+        android:layout_height="57dp"
+        android:backgroundTint="#FF8A80"
+        android:insetLeft="15dp"
+        android:insetBottom="10dp"
+        android:paddingLeft="1dp"
+        android:text="Añadir"
+        app:cornerRadius="8dp"
+        app:layout_anchor="@+id/lista"
+        app:layout_anchorGravity="bottom|left" />
+
+    <Button
+        android:id="@+id/editarBtn"
+        android:layout_width="196dp"
+        android:layout_height="57dp"
+        android:backgroundTint="#86FADC"
+        android:insetRight="15dp"
+        android:insetBottom="10dp"
+        android:text="Editar"
+        app:cornerRadius="8dp"
+        app:layout_anchor="@+id/lista"
+        app:layout_anchorGravity="bottom|right" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
