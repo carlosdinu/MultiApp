@@ -10,7 +10,7 @@
         android:id="@+id/lista"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#0d47a1" />
+        android:background="@drawable/fondo_menu" />
 
     <Button
         android:id="@+id/annadirBtn"

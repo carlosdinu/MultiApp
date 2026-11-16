@@ -2,6 +2,7 @@
 <resources>
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
+
     <color name="azul_50">#E3F2FD</color>
     <color name="azul_100">#BBDEFB</color>
     <color name="azul_200">#90CAF9</color>
@@ -12,4 +13,15 @@
     <color name="azul_700">#1976D2</color>
     <color name="azul_800">#1565C0</color>
     <color name="azul_900">#0D47A1</color>
+
+    <color name="rojo_50">#FDE3E3</color>
+    <color name="rojo_100">#FBBBBB</color>
+    <color name="rojo_200">#F99090</color>
+    <color name="rojo_300">#F66464</color>
+    <color name="rojo_400">#F54242</color>
+    <color name="rojo_500">#F32121</color>
+    <color name="rojo_600">#E51E1E</color>
+    <color name="rojo_700">#D21919</color>
+    <color name="rojo_800">#C01515</color>
+    <color name="rojo_900">#A10D0D</color>
 </resources>
