@@ -59,7 +59,9 @@ class MainActivity : AppCompatActivity() {
         val cardJuego = findViewById<MaterialCardView>(R.id.cardJuego)
         val cardLista = findViewById<MaterialCardView>(R.id.cardLista)
 
-        cardCalculadora.setOnClickListener { proximamente("Calculadora") }
+        cardCalculadora.setOnClickListener {
+            startActivity(Intent(this, CalculadoraActivity::class.java))
+        }
         cardConversor.setOnClickListener { proximamente("Conversor") }
         cardJuego.setOnClickListener { proximamente("Juego") }
         cardLista.setOnClickListener {

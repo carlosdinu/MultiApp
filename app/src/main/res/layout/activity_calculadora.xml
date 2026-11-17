@@ -1,443 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    tools:context=".CalculadoraActivity"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/fondo_menu">
+    android:background="@drawable/fondo_menu"
+    android:orientation="vertical"
+    android:padding="16dp">
 
     <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardCalculadora"
-        style="@style/TarjetaAplicacion"
-        android:layout_marginTop="611dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.01999998">
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1.4"
+        android:layout_margin="6dp"
+        app:cardBackgroundColor="@color/azul_50"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="8dp"
+        app:strokeWidth="0dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:gravity="bottom|end"
             android:orientation="vertical"
-            android:padding="5dp">
+            android:padding="16dp">
 
             <TextView
-                style="@style/TextoCalculadora"
+                android:id="@+id/pantallaOperacion"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:text="0" />
-        </LinearLayout>
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:maxLines="1"
+                android:text=""
+                android:textColor="@color/azul_700"
+                android:textSize="20sp" />
 
+            <TextView
+                android:id="@+id/pantalla"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:gravity="bottom|end"
+                android:maxLines="1"
+                android:text="0"
+                android:textColor="@color/azul_900"
+                android:textStyle="bold"
+                app:autoSizeMaxTextSize="64sp"
+                app:autoSizeMinTextSize="20sp"
+                app:autoSizeTextType="uniform" />
+        </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
-    <LinearLayout
-        android:id="@+id/linearLayout"
-        android:layout_width="413dp"
-        android:layout_height="136dp"
-        android:gravity="center"
-        android:orientation="horizontal"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.85">
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/numero1"
-            style="@style/BotonNumero"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/TextoBoton"
-                    android:paddingRight="0dp"
-                    android:text="1" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/numero2"
-            style="@style/BotonNumero"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/TextoBoton"
-                    android:paddingRight="0dp"
-                    android:text="2" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/numero3"
-            style="@style/BotonNumero"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/TextoBoton"
-                    android:paddingRight="0dp"
-                    android:text="3" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+    <LinearLayout style="@style/FilaCalc">
+        <Button android:id="@+id/opClear" style="@style/BotonBorrar"
+            android:layout_weight="2" android:text="C"
+            android:background="@drawable/fondo_clear"
+            app:backgroundTint="@null" />
+        <Button android:id="@+id/opBorrar" style="@style/BotonOperador" android:text="⌫" android:textColor="@color/black"/>
+        <Button android:id="@+id/opDivision" style="@style/BotonOperador" android:text="÷" android:textColor="@color/black"/>
     </LinearLayout>
 
-    <LinearLayout
-        android:id="@+id/linearLayout2"
-        android:layout_width="413dp"
-        android:layout_height="136dp"
-        android:gravity="center"
-        android:orientation="horizontal"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/cardCalculadora"
-        app:layout_constraintVertical_bias="0.62">
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/numero4"
-            style="@style/BotonNumero"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/TextoBoton"
-                    android:paddingRight="0dp"
-                    android:text="4" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/numero5"
-            style="@style/BotonNumero"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/TextoBoton"
-                    android:paddingRight="0dp"
-                    android:text="5" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/numero6"
-            style="@style/BotonNumero"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/TextoBoton"
-                    android:paddingRight="0dp"
-                    android:text="6" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+    <LinearLayout style="@style/FilaCalc">
+        <Button android:id="@+id/numero7" style="@style/BotonCalc" android:text="7" />
+        <Button android:id="@+id/numero8" style="@style/BotonCalc" android:text="8" />
+        <Button android:id="@+id/numero9" style="@style/BotonCalc" android:text="9" />
+        <Button android:id="@+id/opMult" style="@style/BotonOperador" android:text="×" android:textColor="@color/black" />
     </LinearLayout>
 
-    <LinearLayout
-        android:layout_width="413dp"
-        android:layout_height="136dp"
-        android:gravity="center"
-        android:orientation="horizontal"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.41000003">
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/numero7"
-            style="@style/BotonNumero"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/TextoBoton"
-                    android:paddingRight="0dp"
-                    android:text="7" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/numero8"
-            style="@style/BotonNumero"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/TextoBoton"
-                    android:paddingRight="0dp"
-                    android:text="8" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/numero9"
-            style="@style/BotonNumero"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/TextoBoton"
-                    android:paddingRight="0dp"
-                    android:text="9" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+    <LinearLayout style="@style/FilaCalc">
+        <Button android:id="@+id/numero4" style="@style/BotonCalc" android:text="4" />
+        <Button android:id="@+id/numero5" style="@style/BotonCalc" android:text="5" />
+        <Button android:id="@+id/numero6" style="@style/BotonCalc" android:text="6" />
+        <Button android:id="@+id/opResta" style="@style/BotonOperador" android:text="−" android:textColor="@color/black"/>
     </LinearLayout>
 
-
-    <LinearLayout
-        android:id="@+id/linearLayout3"
-        android:layout_width="413dp"
-        android:layout_height="90dp"
-        android:gravity="center"
-        android:orientation="horizontal"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="1.0">
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/numero0"
-            style="@style/BotonNumero"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/TextoBoton"
-                    android:layout_marginLeft="0dp"
-                    android:layout_marginTop="0dp"
-                    android:layout_marginRight="0dp"
-                    android:layout_marginBottom="0dp"
-                    android:paddingRight="0dp"
-                    android:paddingBottom="0dp"
-                    android:text="0" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/opIgual"
-            style="@style/BotonNumero"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/TextoBoton"
-                    android:layout_marginLeft="0dp"
-                    android:layout_marginTop="0dp"
-                    android:layout_marginRight="0dp"
-                    android:layout_marginBottom="0dp"
-                    android:paddingRight="0dp"
-                    android:paddingBottom="0dp"
-                    android:text="=" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/opClear"
-            style="@style/BotonNumero"
-            android:backgroundTint="@color/rojo_300"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/TextoBoton"
-                    android:layout_marginLeft="0dp"
-                    android:layout_marginTop="0dp"
-                    android:layout_marginRight="0dp"
-                    android:layout_marginBottom="0dp"
-                    android:paddingRight="0dp"
-                    android:paddingBottom="0dp"
-                    android:text="C" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+    <LinearLayout style="@style/FilaCalc">
+        <Button android:id="@+id/numero1" style="@style/BotonCalc" android:text="1" />
+        <Button android:id="@+id/numero2" style="@style/BotonCalc" android:text="2" />
+        <Button android:id="@+id/numero3" style="@style/BotonCalc" android:text="3" />
+        <Button android:id="@+id/opSuma" style="@style/BotonOperador" android:text="+" android:textColor="@color/black"/>
     </LinearLayout>
 
-    <LinearLayout
-        android:layout_width="411dp"
-        android:layout_height="97dp"
-        android:gravity="center"
-        android:orientation="horizontal"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.23">
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/opSuma"
-            style="@style/BotonNumero"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/TextoBoton"
-                    android:layout_marginLeft="0dp"
-                    android:layout_marginTop="0dp"
-                    android:layout_marginRight="0dp"
-                    android:layout_marginBottom="0dp"
-                    android:paddingRight="0dp"
-                    android:paddingBottom="0dp"
-                    android:text="+"
-                    android:textSize="30dp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/opResta"
-            style="@style/BotonNumero"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/TextoBoton"
-                    android:layout_marginLeft="0dp"
-                    android:layout_marginTop="0dp"
-                    android:layout_marginRight="0dp"
-                    android:layout_marginBottom="0dp"
-                    android:paddingRight="0dp"
-                    android:paddingBottom="0dp"
-                    android:text="-"
-                    android:textSize="40dp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/opMult"
-            style="@style/BotonNumero"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/TextoBoton"
-                    android:layout_marginLeft="0dp"
-                    android:layout_marginTop="0dp"
-                    android:layout_marginRight="0dp"
-                    android:layout_marginBottom="0dp"
-                    android:paddingRight="0dp"
-                    android:paddingBottom="0dp"
-                    android:text="x"
-                    android:textSize="30dp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/opDivision"
-            style="@style/BotonNumero"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/TextoBoton"
-                    android:layout_width="22dp"
-                    android:layout_marginLeft="0dp"
-                    android:layout_marginTop="0dp"
-                    android:layout_marginRight="0dp"
-                    android:layout_marginBottom="0dp"
-                    android:paddingRight="0dp"
-                    android:paddingBottom="0dp"
-                    android:text="÷"
-                    android:textSize="30dp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+    <LinearLayout style="@style/FilaCalc">
+        <Button android:id="@+id/numero0" style="@style/BotonCalc"
+            android:layout_weight="2" android:text="0" />
+        <Button android:id="@+id/opPunto" style="@style/BotonCalc" android:text="." />
+        <Button android:id="@+id/opIgual" style="@style/BotonIgual" android:text="=" />
     </LinearLayout>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>
