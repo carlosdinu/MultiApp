@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    tools:context=".EditarActivity"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/fondo_menu"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="379dp"
+        android:layout_margin="6dp"
+        android:layout_weight="1.4"
+        app:cardBackgroundColor="@color/azul_50"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="8dp"
+        app:strokeWidth="0dp">
+
+        <TextView
+            android:id="@+id/lblNombre"
+            android:layout_width="match_parent"
+            android:layout_height="27dp"
+            android:layout_margin="25dp"
+            android:text="Nombre"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/txtNombre"
+            android:layout_width="300dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="30dp"
+            android:layout_marginTop="60dp"
+            android:backgroundTint="#00FFFFFF"
+            android:ems="10"
+            android:gravity="left"
+            android:inputType="text"
+            android:text="Introduce el nuevo nombre..." />
+
+        <TextView
+            android:id="@+id/lblOcupacion"
+            android:layout_width="match_parent"
+            android:layout_height="27dp"
+            android:layout_marginStart="25dp"
+            android:layout_marginTop="120dp"
+            android:text="Ocupacion"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/txtOcupacion"
+            android:layout_width="300dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="30dp"
+            android:layout_marginTop="160dp"
+            android:backgroundTint="#00FFFFFF"
+            android:ems="10"
+            android:gravity="left"
+            android:inputType="text"
+            android:text="Introduce la nueva ocupación..." />
+
+        <TextView
+            android:id="@+id/lblRating"
+            android:layout_width="match_parent"
+            android:layout_height="27dp"
+            android:layout_marginStart="25dp"
+            android:layout_marginTop="220dp"
+            android:text="Rating"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <RatingBar
+            android:layout_width="wrap_content"
+            android:layout_height="50dp"
+            android:layout_marginTop="270dp"
+            android:layout_marginStart="60dp"
+            android:max="5"
+            android:numStars="05"
+            android:rating="2.5"
+            android:progressTint="#FFD700"
+            />
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="216dp"
+        android:layout_margin="6dp"
+        android:layout_weight="1.4"
+        app:cardBackgroundColor="@color/azul_50"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="8dp"
+        app:strokeWidth="0dp">
+
+        <TextView
+            android:id="@+id/lblDescripcion"
+            android:layout_width="match_parent"
+            android:layout_height="27dp"
+            android:layout_marginStart="25dp"
+            android:layout_marginTop="10dp"
+            android:text="Descripcion"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/txtDescripcion"
+            android:layout_width="300dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="30dp"
+            android:layout_marginTop="50dp"
+            android:layout_marginBottom="10dp"
+            android:backgroundTint="#00FFFFFF"
+            android:ems="10"
+            android:gravity="top"
+            android:inputType="text"
+            android:text="Introduce la nueva descripción..." />
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:layout_margin="6dp"
+        android:layout_weight="1.4"
+        app:cardBackgroundColor="@color/azul_50"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="8dp"
+        app:strokeWidth="0dp"
+        android:backgroundTint="@color/verde_900">
+
+        <Button
+            android:id="@+id/Confirmar"
+            style="@style/BotonInterfazConfirmar"
+            android:layout_width="match_parent"
+            android:layout_weight="2"
+            android:backgroundTint="#00FFFFFF"
+            android:text="Confirmar"
+            android:textSize="20dp"/>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:layout_margin="6dp"
+        android:layout_weight="1.4"
+        app:cardBackgroundColor="@color/azul_50"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="8dp"
+        app:strokeWidth="0dp"
+        android:backgroundTint="@color/rojo_900">
+
+        <Button
+            android:id="@+id/Cancelar"
+            style="@style/BotonInterfazCancelar"
+            android:layout_width="match_parent"
+            android:layout_weight="2"
+            android:backgroundTint="#00FFFFFF"
+            android:text="Cancelar"
+            android:textSize="20dp" />
+    </com.google.android.material.card.MaterialCardView>
+
+</LinearLayout>

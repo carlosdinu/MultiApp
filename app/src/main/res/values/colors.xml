@@ -24,4 +24,15 @@
     <color name="rojo_700">#D21919</color>
     <color name="rojo_800">#C01515</color>
     <color name="rojo_900">#A10D0D</color>
+
+    <color name="verde_50">#EAFDE3</color>
+    <color name="verde_100">#CDFBBB</color>
+    <color name="verde_200">#BAF990</color>
+    <color name="verde_300">#8DF664</color>
+    <color name="verde_400">#69F542</color>
+    <color name="verde_500">#55F321</color>
+    <color name="verde_600">#56E51E</color>
+    <color name="verde_700">#2FD219</color>
+    <color name="verde_800">#3AC015</color>
+    <color name="verde_900">#37A10D</color>
 </resources>

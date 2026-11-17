@@ -27,7 +27,10 @@
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ListaActivity" />
         <activity android:name=".CalculadoraActivity" />
-
+        <activity
+            android:name=".EditarActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
