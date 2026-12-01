@@ -14,16 +14,16 @@ import java.util.Locale
 import kotlin.math.abs
 
 /**
- * Calculadora con suma, resta, multiplicación y división de números decimales.
+ *  Calculadora con suma, resta, multiplicación y división de números decimales.
  *
- * Funcionamiento:
+ *  Funcionamiento:
  *  - "entrada" guarda el número que se está escribiendo como texto.
  *  - Al pulsar un operador, el número se guarda en "primerOperando" junto al operador.
  *  - Al pulsar "=", se calcula el resultado con el segundo número.
  *  - Se pueden encadenar operaciones (2 + 3 × 4 calcula paso a paso).
  *
- * Controla los casos que harían fallar la app: división entre 0,
- * varios puntos en un número, operadores seguidos y "=" sin segundo número.
+ *  Controla los casos que harían fallar la app: división entre 0,
+ *  varios puntos en un número, operadores seguidos y "=" sin segundo número.
  */
 class CalculadoraActivity : AppCompatActivity() {
 
@@ -98,7 +98,6 @@ class CalculadoraActivity : AppCompatActivity() {
         val valor = entrada.toDouble()
 
         if (operador != null && !empezarNuevoNumero) {
-            // Ya había una operación pendiente: se calcula antes de seguir
             val resultado = calcular(primerOperando!!, valor, operador!!)
             if (resultado == null) {
                 mostrarError()

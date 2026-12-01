@@ -1,39 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@drawable/fondo_menu"
+    android:orientation="vertical"
+    tools:context=".ListaActivity">
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/lista"
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/fondo_menu" />
+        android:layout_height="?attr/actionBarSize"
+        android:background="@android:color/transparent"
+        app:menu="@menu/menu_lista"
+        app:title="Personajes"
+        app:titleTextColor="@color/white" />
 
-    <Button
-        android:id="@+id/annadirBtn"
-        android:layout_width="190dp"
-        android:layout_height="57dp"
-        android:backgroundTint="#FF8A80"
-        android:insetLeft="15dp"
-        android:insetBottom="10dp"
-        android:paddingLeft="1dp"
-        android:text="Añadir"
-        app:cornerRadius="8dp"
-        app:layout_anchor="@+id/lista"
-        app:layout_anchorGravity="bottom|left" />
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-    <Button
-        android:id="@+id/editarBtn"
-        android:layout_width="196dp"
-        android:layout_height="57dp"
-        android:backgroundTint="#86FADC"
-        android:insetRight="15dp"
-        android:insetBottom="10dp"
-        android:text="Editar"
-        app:cornerRadius="8dp"
-        app:layout_anchor="@+id/lista"
-        app:layout_anchorGravity="bottom|right" />
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/lista"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:padding="8dp" />
+
+        <TextView
+            android:id="@+id/textoVacio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:padding="24dp"
+            android:text="No hay personajes.\nPulsa + para añadir uno."
+            android:textColor="@color/azul_100"
+            android:textSize="18sp"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

@@ -27,12 +27,12 @@ class PersonajeActivity : AppCompatActivity() {
         val personaje = lista.buscar(idPersonaje)
         findViewById<TextView>(R.id.textNombre).text = personaje.nombre
         val icono = findViewById<ImageView>(R.id.iconoGrande)
-        val draw = AppCompatResources.getDrawable(this, personaje.bando.imagen)
+        val draw = AppCompatResources.getDrawable(this, personaje.clase.imagen)
         icono.setImageDrawable(draw)
         val textoOcupacion = findViewById<TextView>(R.id.textOcupacion)
         val textoDescripcion = findViewById<TextView>(R.id.textDescripcion)
         textoOcupacion.text = personaje.ocupacion
-        textoDescripcion.text = personaje.descripcion
+        textoDescripcion.text = personaje.descripcion.ifEmpty { "Sin descripción" }
         val ratingBar = findViewById<RatingBar>(R.id.ratingBar)
         ratingBar.rating = personaje.opinion.toFloat()
     }

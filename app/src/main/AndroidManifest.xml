@@ -31,6 +31,9 @@
             android:name=".EditarActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <activity android:name=".ConversorActivity" />
+        <activity android:name=".JuegoActivity" />
     </application>
 
 </manifest>

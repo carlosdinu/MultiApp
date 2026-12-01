@@ -18,13 +18,15 @@ import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.card.MaterialCardView
 
 /**
- * Pantalla principal de MultiApp.
+ *  Pantalla principal de MultiApp.
  *
- * Da acceso a las cuatro funciones de la aplicación mediante tarjetas:
- *  - Calculadora, Conversor y Juego: de momento muestran un aviso "próximamente".
+ *  Da acceso a las cuatro funciones de la aplicación mediante tarjetas:
+ *  - Calculadora: abre CalculadoraActivity.
+ *  - Conversor: abre ConversorActivity.
+ *  - Juego: abre JuegoActivity.
  *  - Lista: abre ListaActivity.
  *
- * Además de la navegación, se encarga de la parte visual del menú:
+ *  Además de la navegación, se encarga de la parte visual del menú:
  *  - Activa el modo edge-to-edge y ajusta el padding a las barras del sistema,
  *    poniendo sus iconos en blanco para que se vean sobre el fondo oscuro.
  *  - animarEntrada(): al abrir la pantalla, las tarjetas aparecen una tras otra
@@ -34,8 +36,8 @@ import com.google.android.material.card.MaterialCardView
  *  - animarCirculos(): los dos círculos decorativos del fondo flotan y cambian
  *    de tamaño en bucle infinito.
  *
- * En onDestroy() se cancelan las animaciones infinitas para no consumir
- * recursos cuando la pantalla se cierra.
+ *  En onDestroy() se cancelan las animaciones infinitas para no consumir
+ *  recursos cuando la pantalla se cierra.
  */
 
 class MainActivity : AppCompatActivity() {
@@ -62,19 +64,22 @@ class MainActivity : AppCompatActivity() {
         cardCalculadora.setOnClickListener {
             startActivity(Intent(this, CalculadoraActivity::class.java))
         }
-        cardConversor.setOnClickListener { proximamente("Conversor") }
-        cardJuego.setOnClickListener { proximamente("Juego") }
+        cardConversor.setOnClickListener {
+            startActivity(Intent(this, ConversorActivity::class.java))
+        }
+        cardJuego.setOnClickListener {
+            startActivity(Intent(this, JuegoActivity::class.java))
+        }
         cardLista.setOnClickListener {
             startActivity(Intent(this, ListaActivity::class.java))
         }
         animarEntrada(listOf(cardCalculadora, cardConversor, cardJuego, cardLista))
-        listOf(cardCalculadora, cardConversor, cardJuego, cardLista).forEach { animarPulsacion(it) }
         animarCirculos()
     }
 
-    private fun proximamente(nombre: String) {
-        Toast.makeText(this, "$nombre: proximamente", Toast.LENGTH_SHORT).show()
-    }
+//    private fun proximamente(nombre: String) {
+//        Toast.makeText(this, "$nombre: proximamente", Toast.LENGTH_SHORT).show()
+//    }
 
     private fun animarEntrada(tarjetas: List<View>) {
         tarjetas.forEachIndexed { i, tarjeta ->
@@ -86,24 +91,6 @@ class MainActivity : AppCompatActivity() {
                 .setStartDelay(120L * i)
                 .setDuration(450)
                 .start()
-        }
-    }
-
-    private fun animarPulsacion(tarjeta: View) {
-        tarjeta.setOnTouchListener { v, evento ->
-            when (evento.action) {
-                MotionEvent.ACTION_DOWN -> v.animate()
-                    .scaleX(0.94f).scaleY(0.94f)
-                    .setDuration(100)
-                    .start()
-
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> v.animate()
-                    .scaleX(1f).scaleY(1f)
-                    .setDuration(150)
-                    .setInterpolator(OvershootInterpolator(3f))
-                    .start()
-            }
-            false
         }
     }
 
