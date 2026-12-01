@@ -5,11 +5,8 @@ import android.animation.PropertyValuesHolder
 import android.animation.ValueAnimator
 import android.content.Intent
 import android.os.Bundle
-import android.view.MotionEvent
 import android.view.View
 import android.view.animation.AccelerateDecelerateInterpolator
-import android.view.animation.OvershootInterpolator
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -76,10 +73,6 @@ class MainActivity : AppCompatActivity() {
         animarEntrada(listOf(cardCalculadora, cardConversor, cardJuego, cardLista))
         animarCirculos()
     }
-
-//    private fun proximamente(nombre: String) {
-//        Toast.makeText(this, "$nombre: proximamente", Toast.LENGTH_SHORT).show()
-//    }
 
     private fun animarEntrada(tarjetas: List<View>) {
         tarjetas.forEachIndexed { i, tarjeta ->

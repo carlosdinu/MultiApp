@@ -32,9 +32,9 @@ class ConversorActivity : AppCompatActivity() {
     // Unidades de cada divisa por 1 euro (valores de ejemplo: actualízalos)
     private val tasas = linkedMapOf(
         "EUR" to 1.0,
-        "USD" to 1.16,
-        "GBP" to 0.88,
-        "AUD" to 1.78
+        "USD" to 1.12,
+        "GBP" to 0.83,
+        "AUD" to 1.59
     )
 
     private lateinit var entrada: EditText
